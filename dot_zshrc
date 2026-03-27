@@ -1,0 +1,44 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# If you come from bash you might have to change your $PATH.
+# export PATH=$HOME/bin:/usr/local/bin:$PATH
+
+# Homebrew path (usually already set, but safe)
+eval "$(/usr/local/bin/brew shellenv)"    # Intel — uncomment if needed
+
+# Powerlevel10k
+source $(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme
+
+# Plugins
+source ~/.zsh_plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.zsh_plugins/fzf-tab/fzf-tab.plugin.zsh
+
+# zoxide init (smarter cd)
+eval "$(zoxide init zsh)"
+
+# fzf-tab must come AFTER compinit
+autoload -Uz compinit
+compinit
+
+# Optional: better fzf-tab previews (requires eza or exa or ls)
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'  # if you have eza installed
+# zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --color=always $realpath'
+
+# Optional: make tab accept suggestion (instead of right arrow only)
+bindkey '^I' fzf-tab-complete
+
+# Example aliases you might like
+alias ls='eza --icons'          # install eza: brew install eza
+alias ll='eza -la --icons'
+alias cat='bat'                 # install bat: brew install bat
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+export PATH="$HOME/.local/bin:$PATH"
